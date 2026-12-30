@@ -109,11 +109,11 @@ with result:
     answer = verdict(table)
     st.header(answer)
     st.write(EXPLAIN[answer])
-    against = lambda value: f"{(value / total['stay'] - 1) * 100:+.1f}% compared with staying"
-    a, b, c = st.columns(3)
-    a.metric("Stay on the fixed price", f"CHF {total['stay']:,.0f}")
-    b.metric("Switch, change nothing", f"CHF {total['switch']:,.0f}", against(total["switch"]), delta_color="inverse")
-    c.metric("Switch and move jobs", f"CHF {total['shift']:,.0f}", against(total["shift"]), delta_color="inverse")
+    against = lambda value: f"{(value / total['stay'] - 1) * 100:+.1f}% vs. staying"
+    row = st.container(horizontal=True, gap="large")  # wraps onto a new line on small screens
+    row.metric("Stay on the fixed price", f"CHF {total['stay']:,.0f}", width="content")
+    row.metric("Switch, change nothing", f"CHF {total['switch']:,.0f}", against(total["switch"]), delta_color="inverse", width="content")
+    row.metric("Switch and move jobs", f"CHF {total['shift']:,.0f}", against(total["shift"]), delta_color="inverse", width="content")
     first, last = min(days), max(days)
     st.caption(f"Total for {len(days)} days, {first.day} {first:%B %Y} to {last.day} {last:%B %Y}, before VAT. "
                "Fees that are the same either way are left out. This is not a yearly forecast.")

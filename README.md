@@ -2,6 +2,8 @@
 
 **Should a small Swiss business switch to electricity prices that change every 15 minutes?**
 
+**[Try the app in your browser](https://flexhours.streamlit.app)**
+
 FlexHours compares a fixed price with changing prices for a bakery, a restaurant and a launderette. It uses real prices from EKZ (Canton of Zurich) and finds the cheapest time to run each job.
 
 ## First result
